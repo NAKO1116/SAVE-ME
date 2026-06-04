@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SAVE ME</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body{
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #f5f5f5;
+      color: #222;
+      line-height: 1.8;
+    }
+
+   header{
+  width: 100%;
+  padding: 10px 8%;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+    .logo img{
+      width: 160px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(255,77,109,0.4));
+      transition: 0.3s;
+    }
+
+    .logo img:hover{
+       transform: scale(1.05);
+    }
+
+    nav ul{
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav a{
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    section{
+      padding: 100px 10%;
+    }
+
+    .hero{
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(135deg,#1d1d2e,#2d2d44);
+      color: white;
+    }
+
+    .hero h1{
+      font-size: 70px;
+      margin-bottom: 30px;
+      line-height: 1.3;
+    }
+
+    .hero p{
+      max-width: 700px;
+      font-size: 20px;
+      color: #ddd;
+    }
+
+    .section-title{
+      font-size: 42px;
+      margin-bottom: 60px;
+      text-align: center;
+      color: #222;
+    }
+
+    .card-container{
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 30px;
+    }
+
+    .card{
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover{
+      transform: translateY(-8px);
+    }
+
+    .card h3{
+      margin-bottom: 20px;
+      color: #ff4d6d;
+      font-size: 24px;
+    }
+
+    .knowledge{
+      background: white;
+      margin-bottom: 30px;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    }
+
+    .knowledge h3{
+      margin-bottom: 20px;
+      color: #ff4d6d;
+    }
+
+    .knowledge ul,
+    .knowledge ol{
+      margin-left: 20px;
+    }
+
+    .diagnosis-box{
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .question{
+      display: none;
+      text-align: center;
+    }
+
+    .question.active{
+      display: block;
+    }
+
+    .question h3{
+      font-size: 30px;
+      margin-bottom: 40px;
+    }
+
+    .options{
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .options button{
+      padding: 15px 40px;
+      border: none;
+      border-radius: 50px;
+      background: #222;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .options button:hover{
+      background: #ff4d6d;
+      transform: scale(1.05);
+    }
+
+    .result-card{
+      display: none;
+      text-align: center;
+      animation: fade 1s;
+    }
+
+    .small-title{
+      color: gray;
+      font-size: 18px;
+    }
+
+    .type-name{
+      font-size: 50px;
+      margin: 20px 0;
+      color: #ff4d6d;
+    }
+
+    .danger span{
+      font-size: 32px;
+      color: gold;
+      letter-spacing: 5px;
+    }
+
+    .description{
+      margin-top: 30px;
+      font-size: 20px;
+      line-height: 2;
+    }
+
+    .gauge{
+      width: 100%;
+      height: 20px;
+      background: #ddd;
+      border-radius: 30px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .gauge-bar{
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(90deg,#ff4d6d,#ff9a3c);
+    }
+
+    .result-content{
+      margin-top: 40px;
+      text-align: left;
+    }
+
+    .result-content h2{
+      margin: 30px 0 15px;
+      color: #ff4d6d;
+    }
+
+    .result-content ul{
+      margin-left: 20px;
+    }
+
+    .summary{
+      background: white;
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+    }
+
+    footer{
+      background: #1d1d2e;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    @keyframes fade{
+      from{
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to{
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">
+  <img src="images/logo.png" alt="SAVE ME ロゴ">
+</div>
+
+  <nav>
+    <ul>
+      <li><a href="#intro">導入</a></li>
+      <li><a href="#cause">原因</a></li>
+      <li><a href="#empathy">あるある</a></li>
+      <li><a href="#diagnosis">診断</a></li>
+      <li><a href="#knowledge">豆知識</a></li>
+      <li><a href="#summary">総括</a></li>
+    </ul>
+  </nav>
+
+</header>
+
+<section class="hero" id="intro">
+
+  <h1>
+    なぜ私は<br>
+    貯金ができないのか？
+  </h1>
+
+  <p>
+    「貯金したい」と思っているのに、
+    気づけば財布の中は空っぽ。
+    そんな経験をしたことはありませんか？
+    このサイトでは、
+    貯金できない原因や心理、
+    あるある行動を通して
+    自分に合った改善方法を探していきます。
+  </p>
+
+</section>
+
+<section id="cause">
+
+  <h2 class="section-title">
+    貯金できない原因
+  </h2>
+
+  <div class="card-container">
+
+    <div class="card">
+      <h3>推し活による浪費</h3>
+      <p>
+        推しのグッズを
+        買わなければならないという使命感から。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>計画不足</h3>
+      <p>
+        家計簿が続かなかったり、
+        毎月の目標が曖昧になっている。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>小さな出費</h3>
+      <p>
+        コンビニやサブスクなど、
+        気づかない支出が積み重なっている。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>限定に弱い</h3>
+      <p>
+        「今だけ」という言葉につられ、
+        必要ない物まで買ってしまう。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>SNSの影響</h3>
+      <p>
+        インフルエンサーの紹介商品を見て、
+        欲しくなってしまう。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>ご褒美感覚</h3>
+      <p>
+        「頑張ったからいいか」と、
+        自分へのご褒美が増えてしまう。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>現金を使わない</h3>
+      <p>
+        キャッシュレス決済ばかりで、
+        お金を使った感覚が薄れてしまう。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>周囲との比較</h3>
+      <p>
+        友人やSNSの生活を見て、
+        無理して出費してしまう。
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="empathy">
+
+  <h2 class="section-title">
+    貯金できない人あるある
+  </h2>
+
+  <div class="card-container">
+
+    <div class="card">
+      <h3>深夜のネットショッピング</h3>
+      <p>
+        夜になると判断が甘くなり、
+        気づけばカートがいっぱい。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>送料無料の罠</h3>
+      <p>
+        送料無料にするために、
+        余計な商品を追加してしまう。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>コンビニのついで買い</h3>
+      <p>
+        飲み物だけのつもりが、
+        お菓子まで買ってしまう。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>サブスク放置</h3>
+      <p>
+        使っていないサービスに
+        毎月お金を払い続けている。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>ATM手数料を気にしない</h3>
+      <p>
+        少額だからと何度も引き出し、
+        無駄な出費が増えている。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>レシートを見ない</h3>
+      <p>
+        何に使ったのか把握できず、
+        お金の流れが分からなくなる。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>カフェ代が積み重なる</h3>
+      <p>
+        1回数百円でも、
+        毎日の積み重ねで大きな出費になる。
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>ポイント目的で買う</h3>
+      <p>
+        「ポイント還元」に惹かれて、
+        結局余計な物を購入してしまう。
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="diagnosis">
+
+  <h2 class="section-title">
+    タイプ診断
+  </h2>
+
+  <div class="diagnosis-box">
+
+    <div class="question active" id="q1">
+
+      <h3>
+        Q1. コンビニでつい余計な物を買う？
+      </h3>
+
+      <div class="options">
+        <button onclick="nextQuestion('q2')">YES</button>
+        <button onclick="nextQuestion('q3')">NO</button>
+      </div>
+
+    </div>
+
+    <div class="question" id="q2">
+
+      <h3>
+        Q2. セールに弱い？
+      </h3>
+
+      <div class="options">
+        <button onclick="showResult('spender')">YES</button>
+        <button onclick="showResult('donburi')">NO</button>
+      </div>
+
+    </div>
+
+    <div class="question" id="q3">
+
+      <h3>
+        Q3. 通帳残高を最近見た？
+      </h3>
+
+      <div class="options">
+        <button onclick="showResult('lazy')">NO</button>
+        <button onclick="nextQuestion('q4')">YES</button>
+      </div>
+
+    </div>
+
+    <div class="question" id="q4">
+
+      <h3>
+        Q4. 「まあなんとかなる」と思う？
+      </h3>
+
+      <div class="options">
+        <button onclick="showResult('nantoka')">YES</button>
+        <button onclick="showResult('donburi')">NO</button>
+      </div>
+
+    </div>
+
+    <div class="result-card" id="result">
+
+      <p class="small-title">
+        あなたは…
+      </p>
+
+      <h1 class="type-name" id="resultType">
+        『浪費型』
+      </h1>
+
+      <div class="danger">
+        <p>危険度</p>
+        <span id="dangerLevel">★★★★☆</span>
+      </div>
+
+      <div class="gauge">
+        <div class="gauge-bar"></div>
+      </div>
+
+      <p class="description" id="resultText">
+        欲しい物を見つけると
+        勢いで買ってしまうタイプです。
+      </p>
+
+      <div class="result-content">
+
+        <h2>特徴</h2>
+
+        <ul id="featureList">
+          <li>衝動買いしやすい</li>
+        </ul>
+
+        <h2>よくある行動</h2>
+
+        <ul id="habitList">
+          <li>深夜にネットショッピング</li>
+        </ul>
+
+        <h2>改善方法</h2>
+
+        <ul id="solutionList">
+          <li>24時間置いて考える</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="knowledge">
+
+  <h2 class="section-title">
+    貯金の豆知識
+  </h2>
+
+  <div class="knowledge">
+    <h3>人は現金よりカードで使いやすい</h3>
+    <p>
+      キャッシュレス決済は便利ですが、
+      実際にお金を払っている感覚が薄れやすいと言われています。
+    </p>
+  </div>
+
+  <div class="knowledge">
+    <h3>夜ほど浪費しやすい</h3>
+    <p>
+      夜は判断力が低下しやすく、
+      衝動買いが増える傾向があります。
+    </p>
+  </div>
+
+  <div class="knowledge">
+    <h3>毎日500円使うと…？</h3>
+    <p>
+      500円 × 30日 = 15,000円。<br>
+      1年では18万円になります。
+    </p>
+  </div>
+
+  <div class="knowledge">
+    <h3>浪費しやすいものランキング</h3>
+
+    <ol>
+      <li>コンビニ</li>
+      <li>サブスク</li>
+      <li>ネットショッピング</li>
+      <li>カフェ</li>
+      <li>ゲーム課金</li>
+    </ol>
+
+  </div>
+
+  <div class="knowledge">
+  <h3>「今日だけ」の誘惑</h3>
+  <p>
+    「今日くらいいいか」と思い、
+    気づけば毎日のように出費してしまう。
+  </p>
+</div>
+
+<div class="knowledge">
+  <h3>使った額を覚えていない</h3>
+  <p>
+    何にいくら使ったのか思い出せず、
+    月末に焦ってしまう。
+  </p>
+</div>
+
+</section>
+
+<section id="summary" class="summary-section">
+
+  <div class="summary-overlay">
+
+    
+
+    <h2 class="summary-title">
+      貯金できないのは、<br>
+      あなたのせいじゃない。
+    </h2>
+
+    <p class="summary-text">
+      貯金できない理由は、
+      「意志の弱さ」だけではありません。
+    </p>
+
+    <p class="summary-text">
+      ストレス、環境、習慣、
+      SNS、人間関係――
+      日常の中には、
+      お金を使いたくなる要因が
+      たくさん存在しています。
+    </p>
+
+    <p class="summary-text">
+      大切なのは、
+      自分を責めることではなく、
+      “なぜ使ってしまうのか”
+      を知ること。
+    </p>
+
+    <div class="summary-message">
+      小さな意識の変化が、<br>
+      未来の大きな貯金につながる。
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2026 SAVE ME</p>
+</footer>
+
+<script>
+
+function nextQuestion(nextId){
+
+  document.querySelectorAll(".question").forEach(q => {
+    q.classList.remove("active");
+  });
+
+  document.getElementById(nextId).classList.add("active");
+
+}
+
+function showResult(type){
+
+  document.querySelectorAll(".question").forEach(q => {
+    q.style.display = "none";
+  });
+
+  document.getElementById("result").style.display = "block";
+
+  const title = document.getElementById("resultType");
+  const text = document.getElementById("resultText");
+  const danger = document.getElementById("dangerLevel");
+
+  const feature = document.getElementById("featureList");
+  const habit = document.getElementById("habitList");
+  const solution = document.getElementById("solutionList");
+
+  if(type === "spender"){
+
+    title.innerHTML = "『浪費型』";
+    danger.innerHTML = "★★★★☆";
+
+    text.innerHTML =
+    "欲しい物を見つけると勢いで買ってしまうタイプです。";
+
+    feature.innerHTML = `
+      <li>衝動買いしやすい</li>
+      <li>セールに弱い</li>
+      <li>ストレスで買い物しやすい</li>
+    `;
+
+    habit.innerHTML = `
+      <li>深夜のネットショッピング</li>
+      <li>送料無料のため追加購入</li>
+      <li>カートがいっぱいになる</li>
+    `;
+
+    solution.innerHTML = `
+      <li>24時間置いて考える</li>
+      <li>欲しい物リストを作る</li>
+      <li>現金だけ持ち歩く</li>
+    `;
+
+  }
+
+  else if(type === "lazy"){
+
+    title.innerHTML = "『ズボラ型』";
+    danger.innerHTML = "★★★☆☆";
+
+    text.innerHTML =
+    "管理が面倒になり、お金の流れを把握できないタイプです。";
+
+    feature.innerHTML = `
+      <li>家計簿が続かない</li>
+      <li>レシートを見ない</li>
+      <li>管理が後回しになる</li>
+    `;
+
+    habit.innerHTML = `
+      <li>財布にレシートが溜まる</li>
+      <li>残高を確認しない</li>
+      <li>サブスクを放置する</li>
+    `;
+
+    solution.innerHTML = `
+      <li>自動家計簿アプリを使う</li>
+      <li>週1回残高を見る</li>
+      <li>固定費を見直す</li>
+    `;
+
+  }
+
+  else if(type === "nantoka"){
+
+    title.innerHTML = "『なんとかなる型』";
+    danger.innerHTML = "★★★☆☆";
+
+    text.innerHTML =
+    "楽観的で危機感が薄くなりやすいタイプです。";
+
+    feature.innerHTML = `
+      <li>将来を深く考えない</li>
+      <li>楽観的</li>
+      <li>危機感が少ない</li>
+    `;
+
+    habit.innerHTML = `
+      <li>来月何とかなると思う</li>
+      <li>計画を立てない</li>
+      <li>気分で使う</li>
+    `;
+
+    solution.innerHTML = `
+      <li>毎月の目標を作る</li>
+      <li>先取り貯金する</li>
+      <li>支出を書き出す</li>
+    `;
+
+  }
+
+  else if(type === "donburi"){
+
+    title.innerHTML = "『どんぶり勘定型』";
+    danger.innerHTML = "★★☆☆☆";
+
+    text.innerHTML =
+    "細かく計算せず感覚で使ってしまうタイプです。";
+
+    feature.innerHTML = `
+      <li>ざっくり管理</li>
+      <li>感覚で使う</li>
+      <li>細かい計算が苦手</li>
+    `;
+
+    habit.innerHTML = `
+      <li>値段をあまり見ない</li>
+      <li>まとめ買いしやすい</li>
+      <li>予算を決めない</li>
+    `;
+
+    solution.innerHTML = `
+      <li>予算を決める</li>
+      <li>レシートを見る</li>
+      <li>毎月の支出を記録する</li>
+    `;
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
